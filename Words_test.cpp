@@ -1,0 +1,45 @@
+// Задача: 7 (Слова)
+// Група: Статистика-2
+// Студент: Савчук К. О.
+// Опис: Тестовий файл, у якому викликаються всі функції модуля та перевіряється їхня робота.
+
+#include <iostream>
+#include <string>
+#include <windows.h> // ДОДАНО: бібліотека для роботи з консоллю Windows
+#include "Words.h"
+
+using namespace std;
+
+int main() {
+    // ДОДАНО: Встановлюємо кодування UTF-8 для правильного відображення української мови
+    SetConsoleCP(65001);
+    SetConsoleOutputCP(65001);
+
+    int choice;
+    cout << "Оберіть режим вводу даних:" << endl;
+    cout << "1 - З клавіатури (консоль)" << endl;
+    cout << "2 - З тестового файлу (test.txt)" << endl;
+    cout << "Ваш вибір: ";
+    cin >> choice;
+
+    Word w;
+
+    if (choice == 1) {
+        w.inputConsole();
+    }
+    else if (choice == 2) {
+        w.inputFromFile("test.txt");
+    }
+    else {
+        cout << "Помилка: невірний вибір!" << endl;
+        return 1;
+    }
+
+    cout << "\n--- Результат роботи програми ---" << endl;
+    w.outputConsole();
+
+    w.outputToFile("output.txt");
+    cout << "Дані успішно записані у файл output.txt" << endl;
+
+    return 0;
+}
